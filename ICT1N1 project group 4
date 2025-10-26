@@ -1,0 +1,161 @@
+package ICT1N1;
+
+import java.util.Scanner;
+
+public class ICT1N1 {
+    public static void main(String[] args) throws InterruptedException {
+        // NOTE: sc object is initialized once and passed to all functions
+        Scanner sc = new Scanner(System.in);
+
+        // --- BIG CALCULATOR LOADING SCREEN ---
+        String calculatorTitle =
+                "\n\n" +
+                "  ██████╗ █████╗ ██╗      ██████╗██╗   ██╗██╗      █████╗ ████████╗ ██████╗ ██████╗ \n" +
+                " ██╔════╝██╔══██╗██║     ██╔════╝██║   ██║██║     ██╔══██╗╚══██╔══╝██╔═══██╗██╔══██╗\n" +
+                " ██║     ███████║██║     ██║     ██║   ██║██║     ███████║   ██║   ██║   ██║██████╔╝\n" +
+                " ██║     ██╔══██║██║     ██║     ██║   ██║██║     ██╔══██║   ██║   ██║   ██║██╔══██╗\n" +
+                " ╚██████╗██║  ██║███████╗╚██████╗╚██████╔╝███████╗██║  ██║   ██║   ╚██████╔╝██║  ██║\n" +
+                "  ╚═════╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝\n\n";
+
+        System.out.println(calculatorTitle);
+        System.out.print("Loading");
+
+        // --- LOADING ANIMATION ---
+        for (int i = 0; i < 10; i++) {
+            System.out.print(".");
+            Thread.sleep(300);
+        }
+
+        // Clear screen (might not work in all terminals)
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+
+        // --- WELCOME SCREEN ---
+        String welcome =
+                "\n\n" +
+                " ██╗    ██╗███████╗██╗      ██████╗ ██████╗ ███╗   ███╗███████╗\n" +
+                " ██║    ██║██╔════╝██║     ██╔════╝██╔═══██╗████╗ ████║██╔════╝\n" +
+                " ██║ █╗ ██║█████╗  ██║     ██║     ██║   ██║██╔████╔██║█████╗  \n" +
+                " ██║███╗██║██╔══╝  ██║     ██║     ██║   ██║██║╚██╔╝██║██╔══╝  \n" +
+                " ╚███╔███╔╝███████╗███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║███████╗\n" +
+                "  ╚══╝╚══╝ ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝\n";
+
+        System.out.println(welcome);
+        Thread.sleep(1000);
+
+        int choice;
+
+        // --- MAIN MENU LOOP ---
+        do {
+            System.out.println("\n============================");
+            System.out.println("         MAIN MENU          ");
+            System.out.println("============================");
+            System.out.println("[1] Start Calculator");
+            System.out.println("[2] Conversion (cm, mm, m)");
+            System.out.println("[3] About Us");
+            System.out.println("[4] Exit");
+            System.out.print("Enter choice: ");
+
+            // Improved input handling to prevent crashing if user enters non-number (Fix #2 from previous analysis)
+            if (sc.hasNextInt()) {
+                choice = sc.nextInt();
+            } else {
+                System.out.println("\nInvalid input. Please enter a number (1-4).");
+                sc.next(); // consume the invalid token
+                choice = 0; // set to an invalid choice to force loop continuation
+            }
+            sc.nextLine(); // consume the newline character
+
+            switch (choice) {
+                case 1:
+                    calculator(sc);
+                    break;
+                case 2:
+                    conversion(sc);
+                    break;
+                case 3:
+                    aboutUs(sc); // **UPDATED to pass Scanner object**
+                    break;
+                case 4:
+                    thankYou(sc); // **UPDATED to close Scanner**
+                    break;
+                default:
+                    if (choice != 0) // Only print this message if the number was invalid (e.g., 9)
+                        System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 4);
+    }
+
+    // --- CALCULATOR FUNCTION ---
+    static void calculator(Scanner sc) {
+        System.out.println("\n--- SIMPLE CALCULATOR ---");
+        System.out.print("Enter first number: ");
+        double num1 = sc.nextDouble();
+        System.out.print("Enter operator (+, -, *, /): ");
+        char op = sc.next().charAt(0);
+        System.out.print("Enter second number: ");
+        double num2 = sc.nextDouble();
+
+        double result = 0;
+        boolean valid = true;
+
+        switch (op) {
+            case '+': result = num1 + num2; break;
+            case '-': result = num1 - num2; break;
+            case '*': result = num1 * num2; break;
+            case '/':
+                if (num2 != 0) result = num1 / num2;
+                else {
+                    System.out.println("Cannot divide by zero!");
+                    valid = false;
+                }
+                break;
+            default:
+                System.out.println("Invalid operator!");
+                valid = false;
+        }
+
+        if (valid)
+            System.out.println("Result: " + result);
+
+        System.out.println("\nPress Enter to return to menu...");
+         sc.nextLine();
+                sc.nextLine();
+            }
+        } while (choice != 7);
+    }
+
+    // --- ABOUT US FUNCTION ---
+    static void aboutUs() {
+        System.out.println("\n--- ABOUT US ---");
+        System.out.println("This program was created as a Java project and demonstration by: ");
+        
+     System.out.println("==================");
+     System.out.println("Tadeo,Tulipat, Hanz");
+     System.out.println("==================");
+     System.out.println("\nPress Enter to return to menu...");
+        try { System.in.read(); } catch (Exception e) {}
+    }
+
+    // --- THANK YOU SCREEN ---
+    static void thankYou() throws InterruptedException {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+
+        String thankYou =
+                "\n\n" +
+                " ████████╗██╗  ██╗ █████╗ ███╗   ██╗██╗  ██╗    ██╗   ██╗ ██████╗ ██╗   ██╗\n" +
+                " ╚══██╔══╝██║  ██║██╔══██╗████╗  ██║██║ ██╔╝    ██║   ██║██╔═══██╗██║   ██║\n" +
+                "    ██║   ███████║███████║██╔██╗ ██║█████╔╝     ██║   ██║██║   ██║██║   ██║\n" +
+                "    ██║   ██╔══██║██╔══██║██║╚██╗██║██╔═██╗     ██║   ██║██║   ██║██║   ██║\n" +
+                "    ██║   ██║  ██║██║  ██║██║ ╚████║██║  ██╗    ╚██████╔╝╚██████╔╝╚██████╔╝\n" +
+                "    ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝     ╚═════╝  ╚═════╝  ╚═════╝ \n";
+        System.out.println(thankYou);
+        Thread.sleep(1200);
+        System.out.println("\nGoodbye!");
+    }
+}    
+
+ 
+
